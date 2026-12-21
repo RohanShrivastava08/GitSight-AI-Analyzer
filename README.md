@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#getting-started">Getting started</a> · <a href="https://github.com/RohanShrivastava08/GitSight-AI-Analyzer/issues">Report an issue</a>
+  <a href="https://git-sight-ai-analyzer.vercel.app/">Live demo</a> · <a href="#getting-started">Getting started</a> · <a href="https://github.com/RohanShrivastava08/GitSight-AI-Analyzer/issues">Report an issue</a>
 </p>
 
 ![GitSight AI application preview](https://github.com/user-attachments/assets/30af78d6-5565-40dd-a085-b58322ae10d5)
@@ -62,7 +62,7 @@ GOOGLE_API_KEY=your_google_ai_api_key
 GITHUB_TOKEN=your_github_token
 ```
 
-Obtain a Google AI API key and a GitHub token with the least access needed to query public profile information. Keep both on the server; never prefix them with `NEXT_PUBLIC_` or commit them. The configured model is Gemini 2.0 Flash; if it is unavailable to your account, review `src/ai/genkit.ts` and select a supported model before running the AI features.
+Obtain a Google AI API key and a GitHub token with the least access needed to query public profile information. Keep both on the server; never prefix them with `NEXT_PUBLIC_` or commit them. The configured model is Gemini 3.8 Flash; if it is unavailable to your account, review `src/ai/genkit.ts` and select a supported model before running the AI features.
 
 ### 3. Start the development server
 
@@ -131,4 +131,4 @@ Distributed under the [MIT License](LICENSE).
 
 ## Author
 
-**Rohan Shrivastava** · [GitHub](https://github.com/RohanShrivastava08) · [Portfolio](https://minimal-ai-portfolio.vercel.app/) · [Peerlist](https://peerlist.io/rohansh08)
+**Rohan Shrivastava** · [GitHub](https://github.com/RohanShrivastava08) · [Portfolio](https://minimal-portfolio-ten-chi.vercel.app/) · [Peerlist](https://peerlist.io/rohansh08)
