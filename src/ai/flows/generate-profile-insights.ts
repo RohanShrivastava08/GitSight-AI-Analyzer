@@ -8,7 +8,7 @@
  * - GenerateProfileInsightsOutput - The return type for the generateProfileInsights function.
  */
 
-import {ai} from '@/ai/genkit';
+import {ai, withModelFallback} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const GenerateProfileInsightsInputSchema = z.object({
@@ -106,7 +106,10 @@ const generateProfileInsightsFlow = ai.defineFlow(
     outputSchema: GenerateProfileInsightsOutputSchema,
   },
   async input => {
-    const {output} = await profileInsightsPrompt(input);
+    const {output} = await withModelFallback(
+      () => profileInsightsPrompt(input),
+      () => profileInsightsPrompt(input, {model: 'googleai/gemini-3.5-flash-lite'})
+    );
     return output!;
   }
 );

@@ -119,6 +119,8 @@ docs/                          # Project blueprint
 
 ## Notes and limitations
 
+If Gemini 3.8 Flash reports a service-unavailable error, the application makes one attempt with Gemini 3.5 Flash-Lite. Availability and quota still depend on the provider.
+
 The REST request currently reads up to 100 repositories per profile. API rate limits, available model access and incomplete public data can affect results. AI scores are heuristic; they are not a substitute for a source-code audit.
 
 ## Contributing

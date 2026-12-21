@@ -8,7 +8,7 @@
  * - GeneratePersonalizedTipsOutput - The return type for the generatePersonalizedTips function.
  */
 
-import {ai} from '@/ai/genkit';
+import {ai, withModelFallback} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const GeneratePersonalizedTipsInputSchema = z.object({
@@ -60,7 +60,10 @@ const generatePersonalizedTipsFlow = ai.defineFlow(
     outputSchema: GeneratePersonalizedTipsOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await withModelFallback(
+      () => prompt(input),
+      () => prompt(input, {model: 'googleai/gemini-3.5-flash-lite'})
+    );
     return output!;
   }
 );

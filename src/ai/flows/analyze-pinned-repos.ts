@@ -8,7 +8,7 @@
  * - AnalyzePinnedReposOutput - The return type for the analyzePinnedRepos function.
  */
 
-import {ai} from '@/ai/genkit';
+import {ai, withModelFallback} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const PinnedRepoSchema = z.object({
@@ -63,7 +63,10 @@ const analyzePinnedReposFlow = ai.defineFlow(
     outputSchema: AnalyzePinnedReposOutputSchema,
   },
   async (repos) => {
-    const {output} = await prompt({ repos });
+    const {output} = await withModelFallback(
+      () => prompt({ repos }),
+      () => prompt({ repos }, {model: 'googleai/gemini-3.5-flash-lite'})
+    );
     return output!;
   }
 );
